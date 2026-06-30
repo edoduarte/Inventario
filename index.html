@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Inventory Manager</p>
+        <h1>Inventario</h1>
+        <p class="subtitle">Gestisci prodotti, quantità e posizione. I dati restano salvati sul dispositivo.</p>
+      </div>
+      <div class="actions">
+        <button id="exportCsv" class="secondary">Esporta CSV</button>
+        <label class="secondary import-label">
+          Importa CSV
+          <input id="importCsv" type="file" accept=".csv,text/csv" hidden>
+        </label>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Statistiche inventario">
+      <div><span id="totalItems">0</span><small>Articoli</small></div>
+      <div><span id="totalQty">0</span><small>Quantità totale</small></div>
+      <div><span id="lowStock">0</span><small>Sotto scorta</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>Aggiungi / modifica articolo</h2>
+      <form id="itemForm" class="grid-form">
+        <input type="hidden" id="itemId">
+        <label>Nome articolo
+          <input id="name" required placeholder="Es. Bicchieri compostabili">
+        </label>
+        <label>Quantità
+          <input id="quantity" required type="number" min="0" step="1" placeholder="Es. 120">
+        </label>
+        <label>Scorta minima
+          <input id="minStock" type="number" min="0" step="1" placeholder="Es. 20">
+        </label>
+        <label>Categoria
+          <input id="category" placeholder="Es. Food, Attrezzatura, Drink">
+        </label>
+        <label>Posizione
+          <input id="location" placeholder="Es. Magazzino, Cucina, Scaffale A">
+        </label>
+        <label>Prezzo unitario €
+          <input id="price" type="number" min="0" step="0.01" placeholder="Es. 2.50">
+        </label>
+        <label class="full">Note
+          <textarea id="notes" rows="2" placeholder="Note, fornitore, scadenza..."></textarea>
+        </label>
+        <div class="form-actions full">
+          <button type="submit">Salva articolo</button>
+          <button type="button" id="resetForm" class="secondary">Pulisci</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" placeholder="Cerca per nome, categoria, posizione...">
+      <select id="stockFilter">
+        <option value="all">Tutti</option>
+        <option value="low">Solo sotto scorta</option>
+      </select>
+      <button id="clearAll" class="danger">Svuota inventario</button>
+    </section>
+
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Articolo</th>
+            <th>Qtà</th>
+            <th>Min</th>
+            <th>Categoria</th>
+            <th>Posizione</th>
+            <th>Prezzo</th>
+            <th>Valore</th>
+            <th>Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="itemsTable"></tbody>
+      </table>
+      <p id="emptyState" class="empty">Nessun articolo ancora. Aggiungine uno sopra.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
